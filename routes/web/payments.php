@@ -1,0 +1,7 @@
+<?php
+
+use App\Http\Controllers\PaymentController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(['auth', 'verified'])->get('payments/{payment}', [PaymentController::class, 'show'])
+    ->name('payments.show');
