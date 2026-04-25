@@ -12,9 +12,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('order_id')->constrained()->cascadeOnDelete();
             $table->foreignId('product_id')->nullable()->constrained()->nullOnDelete();
-            $table->string('product_name');
+            $table->string('product_name', 150);
             $table->unsignedInteger('quantity');
-            $table->decimal('unit_price', 12, 2);
+            $table->decimal('price', 12, 2);
             $table->decimal('subtotal', 12, 2);
             $table->timestamps();
         });

@@ -2,12 +2,19 @@
 
 namespace App\Repositories\Contracts;
 
-use App\Models\Product;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-
-interface ProductRepositoryInterface
+interface ProductRepositoryInterface extends BaseRepositoryInterface
 {
-    public function paginateStorefront(int $perPage = 12): LengthAwarePaginator;
+    public function findBySlug(string $slug);
+    public function getAvailable(int $perPage = 12);
+    public function getByCategory(int $categoryId, int $perPage = 12);
+    public function search(string $query, int $perPage = 12);
+    public function updateStock(int $id, int $quantity): bool;
+    public function restoreStock(int $id, int $quantity): bool;
+    public function allWithTrashed(int $perPage = 15);
 
-    public function findBySlug(string $slug): ?Product;
+    /** Return paginated best-sellers. */
+    public function getBestSellers(int $perPage = 8);
+
+    /** Return paginated new-menu items. */
+    public function getNewMenu(int $perPage = 8);
 }

@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\PaymentStatus;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -11,13 +10,13 @@ return new class extends Migration
     {
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('order_id')->unique()->constrained()->cascadeOnDelete();
-            $table->string('provider');
-            $table->string('reference')->nullable()->index();
-            $table->string('status')->default(PaymentStatus::Pending->value);
+            $table->foreignId('order_id')->constrained()->cascadeOnDelete();
+            $table->enum('method', ['bank_transfer', 'cash', 'e_wallet']);
+            $table->enum('status', ['unpaid', 'pending', 'verified', 'failed'])->default('unpaid');
             $table->decimal('amount', 12, 2);
-            $table->json('payload')->nullable();
+            $table->string('proof_image')->nullable();
             $table->timestamp('paid_at')->nullable();
+            $table->text('notes')->nullable();
             $table->timestamps();
         });
     }

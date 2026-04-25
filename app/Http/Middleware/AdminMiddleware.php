@@ -10,7 +10,13 @@ class AdminMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        abort_unless($request->user()?->isAdmin(), Response::HTTP_FORBIDDEN);
+        if (! auth()->check()) {
+            return redirect()->route('login');
+        }
+
+        if (! auth()->user()->isAdmin()) {
+            abort(403, 'Akses ditolak. Hanya admin yang diizinkan.');
+        }
 
         return $next($request);
     }

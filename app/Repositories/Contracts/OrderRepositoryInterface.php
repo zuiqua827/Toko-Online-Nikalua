@@ -2,9 +2,10 @@
 
 namespace App\Repositories\Contracts;
 
-use App\Models\Order;
-
-interface OrderRepositoryInterface
+interface OrderRepositoryInterface extends BaseRepositoryInterface
 {
-    public function findByOrderNumber(string $orderNumber): ?Order;
+    public function getByUser(int $userId, int $perPage = 10);
+    public function getByStatus(string $status, int $perPage = 15);
+    public function findWithRelations(int $id);
+    public function updateStatus(int $id, string $status): bool;
 }

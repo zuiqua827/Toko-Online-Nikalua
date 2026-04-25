@@ -1,2 +1,14 @@
 User-agent: *
-Disallow:
+Allow: /
+
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /cart
+Disallow: /orders
+Disallow: /payments
+Disallow: /login
+Disallow: /register
+Disallow: /logout
+
+Sitemap: https://nikalua.com/sitemap.xml
+
