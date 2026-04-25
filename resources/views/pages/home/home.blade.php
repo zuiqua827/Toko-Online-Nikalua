@@ -77,12 +77,8 @@
                     <a href="{{ route('products.show', $product->slug) }}" class="text-decoration-none">
                         <div class="bg-light d-flex align-items-center justify-content-center overflow-hidden"
                              style="height:180px;">
-                            @if($product->image)
-                                <img src="{{ Storage::url($product->image) }}"
-                                     class="img-fluid w-100 h-100 object-fit-cover" alt="{{ $product->name }}">
-                            @else
-                                <span style="font-size:4rem;">☕</span>
-                            @endif
+                            <img src="{{ $product->image ? asset('storage/' . $product->image) : asset('images/default.png') }}"
+                                 class="img-fluid w-100 h-100 object-fit-cover" alt="{{ $product->name }}">
                         </div>
                     </a>
                     <div class="card-body d-flex flex-column p-3">

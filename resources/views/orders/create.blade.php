@@ -208,11 +208,7 @@
                         @foreach($cart as $item)
                         <div class="checkout-item">
                             <div class="checkout-item-img">
-                                @if($item['image'])
-                                    <img src="{{ Storage::url($item['image']) }}" alt="{{ $item['name'] }}">
-                                @else
-                                    <span>☕</span>
-                                @endif
+                                <img src="{{ $item['image'] ? asset('storage/' . $item['image']) : asset('images/default.png') }}" alt="{{ $item['name'] }}">
                             </div>
                             <div class="checkout-item-detail">
                                 <p class="checkout-item-name">{{ $item['name'] }}</p>

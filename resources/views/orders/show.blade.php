@@ -121,11 +121,7 @@
                     @foreach($order->items as $item)
                     <div class="od-item">
                         <div class="od-item-img">
-                            @if($item->product?->image)
-                                <img src="{{ Storage::url($item->product->image) }}" alt="{{ $item->product_name }}">
-                            @else
-                                <span>☕</span>
-                            @endif
+                            <img src="{{ $item->product?->image ? asset('storage/' . $item->product->image) : asset('images/default.png') }}" alt="{{ $item->product_name }}">
                         </div>
                         <div class="od-item-info">
                             <p class="od-item-name">{{ $item->product_name }}</p>

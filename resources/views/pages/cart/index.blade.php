@@ -42,11 +42,7 @@
                 <div class="cart-item">
                     {{-- Image --}}
                     <div class="cart-item-img">
-                        @if($item['image'])
-                            <img src="{{ Storage::url($item['image']) }}" alt="{{ $item['name'] }}">
-                        @else
-                            <span>☕</span>
-                        @endif
+                        <img src="{{ $item['image'] ? asset('storage/' . $item['image']) : asset('images/default.png') }}" alt="{{ $item['name'] }}">
                     </div>
 
                     {{-- Info --}}

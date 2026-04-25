@@ -136,11 +136,7 @@
                     @forelse($topProducts as $product)
                     <div class="d-flex align-items-center gap-3 py-2 {{ !$loop->last ? 'border-bottom' : '' }}" style="border-color:var(--border)">
                         <div class="flex-shrink-0" style="width:40px;height:40px;border-radius:8px;background:var(--smoke);display:flex;align-items:center;justify-content:center;font-size:1.2rem;overflow:hidden">
-                            @if($product->image)
-                                <img src="{{ Storage::url($product->image) }}" alt="" style="width:100%;height:100%;object-fit:cover">
-                            @else
-                                <span>☕</span>
-                            @endif
+                        <img src="{{ $product->image ? asset('storage/' . $product->image) : asset('images/default.png') }}" alt="" style="width:100%;height:100%;object-fit:cover">
                         </div>
                         <div class="flex-grow-1 min-w-0">
                             <p class="mb-0 fw-semibold" style="font-size:.85rem;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ $product->name }}</p>

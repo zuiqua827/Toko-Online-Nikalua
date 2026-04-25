@@ -2,7 +2,7 @@
 @section('title', $product->name)
 @section('meta_title', $product->name)
 @section('meta_description', Str::limit($product->description ?? 'Beli ' . $product->name . ' di Nikalua Cafe. ' . $product->formatted_price, 160))
-@section('meta_image', $product->image_url)
+@section('meta_image', $product->image ? asset('storage/' . $product->image) : asset('images/default.png'))
 @section('meta_type', 'product')
 
 @section('content')
@@ -20,13 +20,9 @@
         <div class="col-md-5">
             <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-light d-flex align-items-center justify-content-center"
                  style="min-height:380px;">
-                @if($product->image)
-                    <img src="{{ Storage::url($product->image) }}" class="img-fluid w-100 h-100 rounded-4"
-                         style="object-fit:cover; max-height:380px;" alt="{{ $product->name }}"
-                         loading="eager" fetchpriority="high">
-                @else
-                    <span style="font-size:8rem; opacity:.3;">☕</span>
-                @endif
+                <img src="{{ $product->image ? asset('storage/' . $product->image) : asset('images/default.png') }}" class="img-fluid w-100 h-100 rounded-4"
+                     style="object-fit:cover; max-height:380px;" alt="{{ $product->name }}"
+                     loading="eager" fetchpriority="high">
             </div>
         </div>
 

@@ -44,13 +44,7 @@
             <div class="product-card">
                 {{-- Image --}}
                 <a href="{{ route('products.show', $product->slug) }}" class="product-img-wrap">
-                    @if($product->image)
-                        <img src="{{ Storage::url($product->image) }}" alt="{{ $product->name }}" class="product-img">
-                    @else
-                        <div class="product-img-placeholder">
-                            <span>☕</span>
-                        </div>
-                    @endif
+                <img src="{{ $product->image ? asset('storage/' . $product->image) : asset('images/default.png') }}" alt="{{ $product->name }}" class="product-img">
                     <div class="product-img-overlay">
                         <span class="product-overlay-btn"><i class="bi bi-eye me-1"></i>Detail</span>
                     </div>

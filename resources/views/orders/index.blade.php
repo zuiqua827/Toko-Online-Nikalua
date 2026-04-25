@@ -42,11 +42,7 @@
                         @foreach($order->items->take(3) as $item)
                         <div class="order-item-preview">
                             <div class="order-item-img">
-                                @if($item->product?->image)
-                                    <img src="{{ Storage::url($item->product->image) }}" alt="{{ $item->product_name }}">
-                                @else
-                                    <span>☕</span>
-                                @endif
+                                <img src="{{ $item->product?->image ? asset('storage/' . $item->product->image) : asset('images/default.png') }}" alt="{{ $item->product_name }}">
                             </div>
                             <div class="order-item-info">
                                 <p class="order-item-name">{{ Str::limit($item->product_name, 30) }}</p>

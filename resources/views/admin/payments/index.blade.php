@@ -57,7 +57,7 @@
                     <td class="text-muted" style="font-size:.85rem">{{ $payment->updated_at->format('d M Y, H:i') }}</td>
                     <td>
                         @if($payment->proof_image)
-                        <a href="{{ Storage::url($payment->proof_image) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                        <a href="{{ asset('storage/' . $payment->proof_image) }}" target="_blank" class="btn btn-sm btn-outline-primary">
                             <i class="bi bi-image"></i> Lihat
                         </a>
                         @else

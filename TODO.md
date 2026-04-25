@@ -1,62 +1,29 @@
-# Production Optimization TODO
+# TODO — Landing Page & Admin Product UI
 
-> **Status:** ✅ ALL PHASES COMPLETED — 2026-04-26
+## Step 1
 
-## Phase 1: SEO Optimization
+- [x] Gather codebase context (controllers, routes, models, layouts, existing views)
 
-- [x] Create `resources/views/components/seo-meta.blade.php`
-- [x] Update `layouts/app.blade.php` with SEO component + JSON-LD
-- [x] Update `home.blade.php` with meta section
-- [x] Update `products/index.blade.php` with meta section
-- [x] Update `products/show.blade.php` with meta section
-- [x] Update `pages/home/Home.blade.php` with meta section
-- [x] Add sitemap.xml route
-- [x] Add robots.txt
+## Step 2
 
-## Phase 2: Performance (Lazy Loading)
+- [ ] Add Vite / Tailwind CSS include to `resources/views/layouts/app.blade.php` so Tailwind utility classes work on the landing page.
 
-- [x] Add `loading="lazy"` to images below the fold
-- [x] Add `loading="eager"` to hero images
-- [x] Add `fetchpriority="high"` to critical images
+## Step 3
 
-## Phase 3: Security
+- [ ] Refactor product section in `resources/views/home.blade.php` to use Tailwind CSS + dynamic `@foreach($products as $product)`.
+    - Preserve all other sections (Hero, Marquee, About, Why Us, Testimonials, CTA).
+    - Display: name, price, image with fallback.
+    - Keep category filter, add-to-cart, stock badges, responsive grid.
 
-- [x] Create `SecurityHeaders` middleware
-- [x] Register middleware in `bootstrap/app.php`
-- [x] Audit CSRF on all forms
+## Step 4
 
-## Phase 4: UI Animations
+- [ ] Replace `resources/views/admin/products/index.blade.php` with clean admin management UI.
+    - Extend `layouts.admin`.
+    - Show stats cards from controller.
+    - Show filter bar (search, category, tags).
+    - Product table/list with Add, Edit, Delete, Restore actions.
+    - Use existing routes, `@csrf`, `@method`.
 
-- [x] Add scroll-triggered CSS animations
-- [x] Add IntersectionObserver script to layout
+## Step 5
 
-## Phase 5: Error Handling
-
-- [x] Create `errors/404.blade.php`
-- [x] Create `errors/403.blade.php`
-- [x] Create `errors/500.blade.php`
-- [x] Create `errors/419.blade.php`
-- [x] Create `errors/429.blade.php`
-
-## Phase 6: Review & Rating System
-
-- [x] Create `reviews` migration
-- [x] Create `Review` model
-- [x] Update `Product` model with review relations
-- [x] Update `ProductController::show` to load reviews
-- [x] Update `products/show.blade.php` with reviews UI
-- [x] Create review submission logic
-
-## Phase 7: Promo / Voucher System
-
-- [x] Create `coupons` migration
-- [x] Create `coupon_usage` migration
-- [x] Create `Coupon` model
-- [x] Update `CartController` with coupon logic
-- [x] Update `OrderController` with coupon logic
-- [x] Update cart/checkout views with coupon UI
-- [x] Update `Order` model with coupon relation
-
-## Phase 8: Output
-
-- [x] Create `PRODUCTION_CHECKLIST.md`
+- [ ] Verify both pages render dynamic data correctly and admin actions route properly.

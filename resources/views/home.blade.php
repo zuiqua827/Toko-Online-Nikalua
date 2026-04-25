@@ -195,18 +195,12 @@
         {{-- Products Grid --}}
         @if($products->count())
         <div class="row g-3 g-lg-4">
-            @foreach($products->take(8) as $i => $product)
+            @foreach($products as $product)
             <div class="col-6 col-md-4 col-xl-3">
-                <div class="product-card {{ $i === 0 ? 'product-card--featured' : '' }}">
+                <div class="product-card {{ $loop->first ? 'product-card--featured' : '' }}">
                     {{-- Image --}}
                     <a href="{{ route('products.show', $product->slug) }}" class="product-img-wrap">
-                        @if($product->image)
-                            <img src="{{ Storage::url($product->image) }}" alt="{{ $product->name }}" class="product-img" loading="lazy">
-                        @else
-                            <div class="product-img-placeholder">
-                                <span>☕</span>
-                            </div>
-                        @endif
+                    <img src="{{ $product->image ? asset('storage/' . $product->image) : asset('images/default.png') }}" alt="{{ $product->name }}" class="product-img" loading="lazy">
                         <div class="product-img-overlay">
                             <span class="product-overlay-btn"><i class="bi bi-eye me-1"></i>Detail</span>
                         </div>
