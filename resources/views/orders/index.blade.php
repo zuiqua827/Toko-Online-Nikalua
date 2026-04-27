@@ -111,6 +111,25 @@
 .status-shipped   {background:#e0f2fe;color:#0369a1}
 .status-delivered {background:#dcfce7;color:#166534}
 .status-cancelled {background:#fee2e2;color:#991b1b}
+
+@media (max-width: 767.98px) {
+  .order-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .order-footer > div:last-child {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .order-footer .btn-nikalua-ghost,
+  .order-footer .btn-nikalua {
+    width: 100%;
+    justify-content: center;
+  }
+}
 </style>
 @endpush
 

@@ -418,6 +418,46 @@
 .status-pending   {background:#fef9c3;color:#854d0e}
 .status-verified  {background:#dcfce7;color:#166534}
 .status-failed    {background:#fee2e2;color:#991b1b}
+
+@media (max-width: 767.98px) {
+  .od-date,
+  .od-sum-line,
+  .od-sum-total {
+    flex-wrap: wrap;
+  }
+
+  .od-shipment-grid,
+  .od-pay-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .od-item {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .od-item-subtotal {
+    width: 100%;
+    margin-left: 66px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .od-card-header,
+  .od-card-body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .status-badge-lg {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .od-item-subtotal {
+    margin-left: 0;
+  }
+}
 </style>
 @endpush
 

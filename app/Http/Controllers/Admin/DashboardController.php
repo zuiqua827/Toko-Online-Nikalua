@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Order;
 use App\Models\Payment;
 use App\Models\Product;
@@ -24,17 +25,32 @@ class DashboardController extends Controller
             'low_stock_products' => Product::where('stock', '<=', 5)->where('stock', '>', 0)->count(),
         ];
 
-        $recentOrders = Order::with(['user', 'payment'])
+        $recentOrders = Order::with(['user', 'payment', 'items.product'])
             ->latest()
             ->take(10)
             ->get();
 
-        $topProducts = Product::withCount('orderItems')
+        $topProducts = Product::with('category')
+            ->withCount('orderItems')
             ->orderBy('order_items_count', 'desc')
             ->take(5)
             ->get();
 
-        return view('admin.dashboard.index', compact('stats', 'recentOrders', 'topProducts'));
+        $categories = Category::withCount('products')
+            ->orderBy('name')
+            ->get();
+
+        $recentPayments = Payment::with(['order.user'])
+            ->latest()
+            ->take(4)
+            ->get();
+
+        return view('admin.dashboard.index', compact(
+            'categories',
+            'recentOrders',
+            'recentPayments',
+            'stats',
+            'topProducts',
+        ));
     }
 }
-

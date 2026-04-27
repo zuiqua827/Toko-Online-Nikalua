@@ -18,8 +18,8 @@ class MidtransService
         protected PaymentService $paymentService
     ) {
         $this->isProduction = config('payment.drivers.midtrans.is_production', false);
-        $this->serverKey    = config('payment.drivers.midtrans.server_key', '');
-        $this->clientKey    = config('payment.drivers.midtrans.client_key', '');
+        $this->serverKey    = (string) (config('payment.drivers.midtrans.server_key') ?? '');
+        $this->clientKey    = (string) (config('payment.drivers.midtrans.client_key') ?? '');
         $this->baseUrl      = $this->isProduction
             ? 'https://app.midtrans.com'
             : 'https://app.sandbox.midtrans.com';
@@ -30,6 +30,10 @@ class MidtransService
      */
     public function getSnapToken(int $orderId, string $paymentMethod): string
     {
+        if ($this->serverKey === '' || $this->clientKey === '') {
+            throw new \Exception('Midtrans belum dikonfigurasi.');
+        }
+
         $order = Order::with(['user', 'items'])->findOrFail($orderId);
 
         if ($order->user_id !== auth()->id()) {
@@ -72,6 +76,10 @@ class MidtransService
      */
     public function handleNotification(array $payload): void
     {
+        if ($this->serverKey === '') {
+            throw new \Exception('Midtrans belum dikonfigurasi.');
+        }
+
         $signatureKey = $payload['signature_key'] ?? '';
         $orderId      = $payload['order_id'] ?? '';
         $statusCode   = $payload['status_code'] ?? '';

@@ -107,10 +107,20 @@
                                            {{ old('shipment_method', 'internal') === $value ? 'checked' : '' }}>
                                     <div class="ship-method-card">
                                         <div class="ship-method-icon" style="background:{{ $method['color'] }}">
-                                            {{ $method['icon'] }}
+                                            <i class="bi bi-{{ match($value) {
+                                                'internal' => 'bicycle',
+                                                'gofood' => 'shop',
+                                                'shopeefood' => 'bag-heart',
+                                                default => 'truck',
+                                            } }}"></i>
                                         </div>
                                         <p class="ship-method-name">{{ $method['label'] }}</p>
-                                        <p class="ship-method-desc">{{ $method['desc'] }}</p>
+                                        <p class="ship-method-desc">{{ match($value) {
+                                            'internal' => 'Ongkir per km - estimasi real-time',
+                                            'gofood' => 'Flat rate - redirect ke aplikasi',
+                                            'shopeefood' => 'Flat rate - redirect ke aplikasi',
+                                            default => $method['desc'],
+                                        } }}</p>
                                         <div class="ship-method-check"><i class="bi bi-check-lg"></i></div>
                                     </div>
                                 </label>
@@ -180,10 +190,20 @@
                                            {{ old('payment_method', 'bank_transfer') === $value ? 'checked' : '' }}>
                                     <div class="pay-method-card">
                                         <div class="pay-method-icon" style="background:{{ $method['color'] }}">
-                                            {{ $method['icon'] }}
+                                            <i class="bi bi-{{ match($value) {
+                                                'bank_transfer' => 'bank',
+                                                'e_wallet' => 'phone',
+                                                'cash' => 'cash-coin',
+                                                default => 'wallet2',
+                                            } }}"></i>
                                         </div>
                                         <p class="pay-method-name">{{ $method['label'] }}</p>
-                                        <p class="pay-method-desc">{{ $method['desc'] }}</p>
+                                        <p class="pay-method-desc">{{ match($value) {
+                                            'bank_transfer' => 'BCA / BRI / BNI / Mandiri',
+                                            'e_wallet' => 'GoPay / OVO / DANA / ShopeePay',
+                                            'cash' => 'COD / Bayar Tunai',
+                                            default => $method['desc'],
+                                        } }}</p>
                                         <div class="pay-method-check"><i class="bi bi-check-lg"></i></div>
                                     </div>
                                 </label>
@@ -325,6 +345,56 @@
 .checkout-back-link:hover{color:var(--caramel)}
 .checkout-security{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 14px;border-radius:var(--radius-sm);background:var(--cream);font-size:.76rem;color:var(--text-muted)}
 .checkout-security-icon{color:var(--caramel);font-size:1rem;flex-shrink:0}
+
+@media (max-width: 991.98px) {
+  .checkout-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .checkout-step-line {
+    width: 36px;
+    margin-inline: 6px;
+  }
+
+  .checkout-card-header,
+  .checkout-card-body,
+  .checkout-summary {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .checkout-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .checkout-item-price {
+    width: 100%;
+    padding-left: 56px;
+  }
+
+  .checkout-security {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .checkout-header {
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  .checkout-steps {
+    min-width: max-content;
+  }
+
+  .checkout-total-line,
+  .checkout-total-grand {
+    gap: 12px;
+  }
+}
 </style>
 @endpush
 

@@ -25,6 +25,12 @@ Route::prefix('products')->name('products.')->group(function () {
         ->middleware('auth')->name('reviews.store');
 });
 
+// Backward-compatible storefront aliases
+Route::get('/categories', [ProductController::class, 'index'])->name('categories.index');
+Route::get('/categories/{category:slug}', function (\App\Models\Category $category) {
+    return redirect()->route('products.index', ['category_id' => $category->id]);
+})->name('categories.show');
+
 /* ─── SEO ────────────────────────────────────────────────── */
 Route::get('/sitemap.xml', function () {
     $products = \App\Models\Product::available()->select('slug', 'updated_at')->get();
@@ -61,6 +67,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/coupon/apply',   [CartController::class, 'applyCoupon'])->name('coupon.apply');
         Route::post('/coupon/remove',  [CartController::class, 'removeCoupon'])->name('coupon.remove');
     });
+
+    Route::get('/checkout', [OrderController::class, 'create'])->name('checkout.index');
 
     // Orders
     Route::prefix('orders')->name('orders.')->group(function () {

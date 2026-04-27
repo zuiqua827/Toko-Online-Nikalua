@@ -227,6 +227,42 @@
 .cart-payment-icons{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
 .cart-pay-badge{font-size:.72rem;padding:4px 10px;border-radius:50px;background:var(--cream);border:1px solid var(--border);color:var(--text-muted)}
 
-@media(max-width:576px){.cart-item{flex-wrap:wrap;gap:10px}.cart-item-subtotal{min-width:unset}}
+@media (max-width: 991.98px) {
+  .cart-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .cart-item {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cart-item-subtotal {
+    min-width: unset;
+    width: 100%;
+    text-align: left;
+  }
+
+  .cart-item-qty {
+    width: 100%;
+  }
+
+  .d-flex.justify-content-between.align-items-center.mt-3.px-1 {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .cart-summary {
+    padding: 18px;
+  }
+
+  .cart-item {
+    padding: 14px;
+  }
+}
 </style>
 @endpush

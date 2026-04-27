@@ -1,295 +1,238 @@
 @extends('layouts.app')
-@section('title', 'Beranda')
-@section('meta_title', 'Beranda')
-@section('meta_description', 'Nikalua Cafe — Kopi specialty premium, dessert lezat, dan suasana nyaman. Pesan online dengan pengiriman cepat ke rumahmu.')
+@section('title', 'Nikalua Cafe - Where Every Cup Tells a Story')
+@section('meta_title', 'Nikalua Cafe')
+@section('meta_description', 'Landing page Nikalua Cafe dengan nuansa hangat, menu unggulan, testimoni pelanggan, dan akses cepat ke semua produk.')
+
+@php
+    $assets = [
+        'beans' => asset('assets/landing/Coffe%20Seeds.png'),
+        'bag' => asset('assets/landing/Photo%20Hero%20Section%201.png'),
+        'cup' => asset('assets/landing/Photo%20Hero%20Section%202.png'),
+        'aboutLarge' => asset('assets/landing/Group%20Photo%201.png'),
+        'aboutMedium' => asset('assets/landing/Group%20Photo%202.png'),
+        'aboutSmall' => asset('assets/landing/Group%20Photo%203.png'),
+    ];
+
+    $homeTestimonials = $testimonials->count()
+        ? $testimonials
+        : collect([
+            (object) [
+                'rating' => 5,
+                'comment' => 'Kopi Susu Nikalua adalah yang terbaik pernah saya coba, rasa karamelnya seimbang dan aromanya nyaman.',
+                'user' => (object) ['name' => 'Rizki Pratama'],
+                'product' => (object) ['name' => 'Kopi Susu Nikalua'],
+            ],
+            (object) [
+                'rating' => 5,
+                'comment' => 'Suasana, rasa, dan pelayanan semuanya terasa premium. Menu non-kopinya juga enak banget.',
+                'user' => (object) ['name' => 'Nadia Putri'],
+                'product' => (object) ['name' => 'Brown Sugar Milk Tea'],
+            ],
+            (object) [
+                'rating' => 5,
+                'comment' => 'Dessert dan kopinya punya karakter yang kuat. Cocok untuk nongkrong maupun pesan ke rumah.',
+                'user' => (object) ['name' => 'Farhan Akbar'],
+                'product' => (object) ['name' => 'Tiramisu Latte'],
+            ],
+        ]);
+
+    $categoryIcon = static function (?string $name): string {
+        $name = \Illuminate\Support\Str::lower($name ?? '');
+
+        return match (true) {
+            \Illuminate\Support\Str::contains($name, ['kopi', 'coffee', 'espresso', 'latte']) => 'cup-hot',
+            \Illuminate\Support\Str::contains($name, ['non', 'tea', 'milk', 'shake', 'jus']) => 'cup-straw',
+            \Illuminate\Support\Str::contains($name, ['dessert', 'cake', 'pastry']) => 'cake2',
+            \Illuminate\Support\Str::contains($name, ['snack', 'cemilan']) => 'cookie',
+            \Illuminate\Support\Str::contains($name, ['makanan', 'main']) => 'egg-fried',
+            default => 'grid-3x3-gap',
+        };
+    };
+@endphp
 
 @section('content')
+<section class="landing-hero">
+    <div class="container">
+        <div class="landing-hero__inner">
+            <div class="landing-hero__copy reveal is-visible">
+                <span class="landing-hero__eyebrow"><span></span><i class="bi bi-cup-hot"></i>Nikalua Cafe</span>
+                <h1>Where Every Cup Tells a Story</h1>
+                <p>Cozy place, great coffee, good vibes. Semua rasa favoritmu hadir dengan nuansa hangat ala Nikalua.</p>
 
-{{-- ═══════════════════════════════════════════════
-     HERO SECTION
-════════════════════════════════════════════════ --}}
-<section class="hero-section" id="home">
-    <div class="hero-bg">
-        <div class="hero-overlay"></div>
-        <div class="hero-pattern"></div>
-    </div>
-    <div class="container hero-content">
-        <div class="row align-items-center min-vh-hero">
-            <div class="col-lg-7 col-xl-6">
-                <div class="hero-text" data-aos="fade-up">
-                    <span class="hero-eyebrow">
-                        <span class="hero-eyebrow-line"></span>
-                        Premium Specialty Cafe
-                        <span class="hero-eyebrow-line"></span>
-                    </span>
-                    <h1 class="hero-title">
-                        Rasa yang<br>
-                        <em>Menghangatkan</em><br>
-                        Harimu
-                    </h1>
-                    <p class="hero-subtitle">
-                        Setiap tegukan kopi kami adalah sebuah cerita — diseduh dengan cinta,
-                        dari biji pilihan terbaik Nusantara, untuk memulai harimu dengan sempurna.
-                    </p>
-                    <div class="hero-actions">
-                        <a href="{{ route('products.index') }}" class="btn-gold">
-                            <i class="bi bi-bag-heart"></i>
-                            Pesan Sekarang
-                        </a>
-                        <a href="#menu" class="hero-link-btn">
-                            <span class="hero-link-circle">
-                                <i class="bi bi-arrow-down"></i>
-                            </span>
-                            Lihat Menu
-                        </a>
+                <div class="landing-hero__actions">
+                    <a href="{{ route('products.index') }}" class="btn-nikalua">
+                        <i class="bi bi-bag-check"></i>Pesan Sekarang
+                    </a>
+                    <a href="#menu" class="btn-nikalua-ghost">
+                        <i class="bi bi-grid-3x3-gap"></i>Lihat Menu
+                    </a>
+                </div>
+
+                <div class="landing-hero__stats">
+                    <div>
+                        <i class="bi bi-journal-richtext"></i>
+                        <strong>{{ number_format($heroStats['available_products']) }}+</strong>
+                        <span>Menu aktif</span>
                     </div>
-                    <div class="hero-stats">
-                        <div class="hero-stat">
-                            <span class="hero-stat-num">50+</span>
-                            <span class="hero-stat-label">Menu Pilihan</span>
-                        </div>
-                        <div class="hero-stat-divider"></div>
-                        <div class="hero-stat">
-                            <span class="hero-stat-num">1K+</span>
-                            <span class="hero-stat-label">Pelanggan Puas</span>
-                        </div>
-                        <div class="hero-stat-divider"></div>
-                        <div class="hero-stat">
-                            <span class="hero-stat-num">5★</span>
-                            <span class="hero-stat-label">Rating Rata-rata</span>
-                        </div>
+                    <div>
+                        <i class="bi bi-bag-heart"></i>
+                        <strong>{{ number_format($heroStats['completed_orders']) }}+</strong>
+                        <span>Pesanan selesai</span>
+                    </div>
+                    <div>
+                        <i class="bi bi-people"></i>
+                        <strong>{{ number_format($heroStats['customers']) }}+</strong>
+                        <span>Pelanggan setia</span>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-5 col-xl-6 d-none d-lg-flex justify-content-center align-items-center">
-                <div class="hero-visual">
-                    <div class="hero-cup-wrap">
-                        <div class="hero-cup">☕</div>
-                        <div class="hero-steam s1"></div>
-                        <div class="hero-steam s2"></div>
-                        <div class="hero-steam s3"></div>
-                    </div>
-                    <div class="hero-pill pill-1"><i class="bi bi-stars me-2"></i>Premium Blend</div>
-                    <div class="hero-pill pill-2"><i class="bi bi-truck me-2"></i>Free Delivery</div>
-                    <div class="hero-pill pill-3"><i class="bi bi-heart-fill me-2"></i>Made with Love</div>
-                </div>
+
+            <div class="landing-hero__visual reveal is-visible">
+                <div class="landing-hero__beans" style="background-image: url('{{ $assets['beans'] }}');"></div>
+                <img src="{{ $assets['cup'] }}" alt="Secangkir kopi Nikalua" class="landing-hero__cup">
+                <img src="{{ $assets['bag'] }}" alt="Kemasan kopi Nikalua" class="landing-hero__bag">
             </div>
         </div>
     </div>
-    <div class="hero-scroll-hint">
-        <span></span>
-    </div>
+    <div class="landing-fade landing-fade--hero"></div>
 </section>
 
-{{-- ═══════════════════════════════════════════════
-     MARQUEE STRIP
-════════════════════════════════════════════════ --}}
-<div class="marquee-strip">
-    <div class="marquee-track">
-        @foreach(['Specialty Coffee', 'Fresh Baked Goods', 'Premium Matcha', 'Artisan Latte', 'Cold Brew', 'Tiramisu', 'Signature Blend', 'Free Delivery'] as $item)
-            <span class="marquee-item"><i class="bi bi-cup-hot-fill me-2"></i>{{ $item }}</span>
-        @endforeach
-        @foreach(['Specialty Coffee', 'Fresh Baked Goods', 'Premium Matcha', 'Artisan Latte', 'Cold Brew', 'Tiramisu', 'Signature Blend', 'Free Delivery'] as $item)
-            <span class="marquee-item"><i class="bi bi-cup-hot-fill me-2"></i>{{ $item }}</span>
-        @endforeach
-    </div>
-</div>
-
-{{-- ═══════════════════════════════════════════════
-     ABOUT SECTION
-════════════════════════════════════════════════ --}}
-<section class="about-section py-section reveal" id="about">
+<section class="landing-about" id="tentang">
     <div class="container">
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-5">
-                <div class="about-visual-grid">
-                    <div class="about-img-big">
-                        <div class="about-img-placeholder big">
-                            <span>☕</span>
-                            <small>Barista Nikalua</small>
-                        </div>
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="landing-about__collage">
+                    <div class="landing-about__frame landing-about__frame--lg">
+                        <img src="{{ $assets['aboutLarge'] }}" alt="Interior cafe Nikalua">
                     </div>
-                    <div class="about-img-sm top-right">
-                        <div class="about-img-placeholder sm">
-                            <span>🌱</span>
-                        </div>
+                    <div class="landing-about__frame landing-about__frame--md">
+                        <img src="{{ $assets['aboutMedium'] }}" alt="Mesin kopi Nikalua">
                     </div>
-                    <div class="about-img-sm bottom-left">
-                        <div class="about-img-placeholder sm">
-                            <span>🫘</span>
-                        </div>
-                    </div>
-                    <div class="about-badge-float">
-                        <div class="about-badge">
-                            <span class="about-badge-num">5</span>
-                            <span class="about-badge-text">Tahun<br>Berpengalaman</span>
-                        </div>
+                    <div class="landing-about__frame landing-about__frame--sm">
+                        <img src="{{ $assets['aboutSmall'] }}" alt="Kopi dituangkan ke cangkir">
                     </div>
                 </div>
             </div>
-            <div class="col-lg-7">
-                <span class="section-label">Tentang Kami</span>
-                <h2 class="section-title">
-                    Lebih dari Sekadar<br>Secangkir Kopi
-                </h2>
-                <p class="section-sub mb-4">
-                   Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                    Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
-                    when an unknown printer took a galley of type and scrambled it to make a type specimen book.
-                    It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+            <div class="col-lg-6">
+                <span class="section-label" style="color: #ffcf9e;"><i class="bi bi-info-circle"></i>Tentang Kami</span>
+                <h2 class="landing-about__title">Lebih Dari Sekedar Kopi</h2>
+                <p class="landing-about__text">
+                    Nikalua dibangun dari kecintaan pada rasa, aroma, dan momen santai yang hadir dari secangkir kopi yang diracik dengan serius.
+                    Kami menggabungkan bahan pilihan, barista yang teliti, dan suasana hangat agar setiap kunjungan terasa akrab dan berkesan.
                 </p>
-                <p class="section-sub mb-5" style="max-width:none">
-                    Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                    Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
-                    when an unknown printer took a galley of type and scrambled it to make a type specimen book.
-                    It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+                <p class="landing-about__text mb-0">
+                    Dari espresso pagi hari sampai dessert favorit untuk soremu, semua kami hadirkan dengan pendekatan yang sederhana: rasa harus jujur, pengalaman harus nyaman.
                 </p>
-
-                <div class="about-values">
-                    @foreach([
-                        ['icon'=>'🌿','title'=>'100% Bahan Segar',    'desc'=>'Dipilih langsung dari petani lokal terpercaya'],
-                        ['icon'=>'👨‍🍳','title'=>'Barista Berpengalaman','desc'=>'Terlatih dengan standar specialty coffee internasional'],
-                        ['icon'=>'♻️','title'=>'Ramah Lingkungan',     'desc'=>'Kemasan eco-friendly dan program daur ulang aktif'],
-                        ['icon'=>'🚀','title'=>'Pengiriman Cepat',      'desc'=>'Pesanan tiba segar dalam waktu yang di anjikan'],
-                    ] as $v)
-                    <div class="about-value-item">
-                        <div class="about-value-icon">{{ $v['icon'] }}</div>
-                        <div>
-                            <p class="mb-0 fw-semibold" style="font-size:.9rem;color:var(--text-dark)">{{ $v['title'] }}</p>
-                            <p class="mb-0" style="font-size:.8rem;color:var(--text-muted)">{{ $v['desc'] }}</p>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
             </div>
         </div>
     </div>
 </section>
 
-{{-- ═══════════════════════════════════════════════
-     MENU HIGHLIGHT SECTION
-════════════════════════════════════════════════ --}}
-<section class="menu-section py-section reveal" id="menu" style="background:var(--smoke)">
+<section class="landing-menu" id="menu">
     <div class="container">
-        <div class="text-center mb-section-head">
-            <span class="section-label">Menu Kami</span>
+        <div class="landing-section-head text-center">
+            <span class="section-label"><i class="bi bi-grid-3x3-gap"></i>Menu Kami</span>
             <h2 class="section-title">Pilihan Menu Unggulan</h2>
             <p class="section-sub mx-auto">
-                Dari kopi spesial hingga dessert premium — semua dibuat dengan bahan pilihan
-                dan cinta yang tulus untuk memanjakan lidahmu.
+                Dari kopi spesial hingga dessert premium, semua dibuat dengan bahan pilihan dan rasa yang konsisten.
             </p>
         </div>
 
-        {{-- Category Filter --}}
-        <div class="category-filter">
-            <a href="{{ route('products.index') }}" class="cat-pill active">
-                <i class="bi bi-grid-3x3-gap me-1"></i>Semua
+        <div class="landing-menu__tabs">
+            <a href="{{ route('home') }}#menu" class="landing-menu__tab {{ !$selectedCategory ? 'active' : '' }}">
+                <i class="bi bi-grid-3x3-gap"></i>Semua
             </a>
-            @foreach($categories as $cat)
-            <a href="{{ route('products.index', ['category_id' => $cat->id]) }}" class="cat-pill">
-                {{ $cat->name }}
-            </a>
+            @foreach($categories as $category)
+                <a href="{{ route('home', ['category_id' => $category->id]) }}#menu" class="landing-menu__tab {{ $selectedCategory === $category->id ? 'active' : '' }}">
+                    <i class="bi bi-{{ $categoryIcon($category->name) }}"></i>{{ $category->name }}
+                </a>
             @endforeach
         </div>
 
-        {{-- Products Grid --}}
         @if($products->count())
-        <div class="row g-3 g-lg-4">
-            @foreach($products as $product)
-            <div class="col-6 col-md-4 col-xl-3">
-                <div class="product-card {{ $loop->first ? 'product-card--featured' : '' }}">
-                    {{-- Image --}}
-                    <a href="{{ route('products.show', $product->slug) }}" class="product-img-wrap">
-                    <img src="{{ $product->image ? asset('storage/' . $product->image) : asset('images/default.png') }}" alt="{{ $product->name }}" class="product-img" loading="lazy">
-                        <div class="product-img-overlay">
-                            <span class="product-overlay-btn"><i class="bi bi-eye me-1"></i>Detail</span>
-                        </div>
-                        @if($product->stock <= 5 && $product->stock > 0)
-                            <span class="product-badge-stock">Stok Terbatas</span>
-                        @elseif($product->stock === 0)
-                            <span class="product-badge-stock sold-out">Habis</span>
-                        @endif
-                    </a>
-                    {{-- Body --}}
-                    <div class="product-body">
-                        <span class="nk-badge mb-2">{{ $product->category->name ?? '-' }}</span>
-                        <h6 class="product-name">
-                            <a href="{{ route('products.show', $product->slug) }}">{{ $product->name }}</a>
-                        </h6>
-                        @if($product->description)
-                        <p class="product-desc">{{ Str::limit($product->description, 60) }}</p>
-                        @endif
-                        <div class="product-footer">
-                            <span class="product-price">{{ $product->formatted_price }}</span>
-                            @auth
-                                <form action="{{ route('cart.add') }}" method="POST">
-                                    @csrf
-                                    <input type="hidden" name="product_id" value="{{ $product->id }}">
-                                    <input type="hidden" name="quantity"   value="1">
-                                    <button class="product-add-btn" @if($product->stock===0) disabled @endif
-                                            title="{{ $product->stock>0 ? 'Tambah ke keranjang' : 'Stok habis' }}">
-                                        <i class="bi bi-{{ $product->stock>0 ? 'plus-lg' : 'x-lg' }}"></i>
-                                    </button>
-                                </form>
+            <div class="landing-menu__grid">
+                @foreach($products as $product)
+                    <article class="landing-menu-card">
+                        <a href="{{ route('products.show', $product->slug) }}" class="landing-menu-card__media">
+                            @if($product->image)
+                                <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
                             @else
-                                <a href="{{ route('login') }}" class="product-add-btn" title="Login untuk pesan">
-                                    <i class="bi bi-person"></i>
-                                </a>
-                            @endauth
+                                <span><i class="bi bi-cup-hot"></i></span>
+                            @endif
+                        </a>
+                        <div class="landing-menu-card__body">
+                            <span class="landing-menu-card__category">
+                                <i class="bi bi-{{ $categoryIcon($product->category->name ?? null) }}"></i>
+                                <span>{{ $product->category->name ?? 'Menu' }}</span>
+                            </span>
+                            <h3><a href="{{ route('products.show', $product->slug) }}">{{ $product->name }}</a></h3>
+                            <p>{{ \Illuminate\Support\Str::limit($product->description ?: 'Menu favorit dengan rasa hangat khas Nikalua.', 92) }}</p>
+                            <div class="landing-menu-card__footer">
+                                <strong>{{ $product->formatted_price }}</strong>
+                                @auth
+                                    <form action="{{ route('cart.add') }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="product_id" value="{{ $product->id }}">
+                                        <input type="hidden" name="quantity" value="1">
+                                        <button type="submit" class="landing-menu-card__button" @if($product->stock === 0) disabled @endif>
+                                            <i class="bi bi-{{ $product->stock === 0 ? 'x-lg' : 'cart-plus' }}"></i>
+                                            {{ $product->stock === 0 ? 'Habis' : 'Pesan' }}
+                                        </button>
+                                    </form>
+                                @else
+                                    <a href="{{ route('login') }}" class="landing-menu-card__button">
+                                        <i class="bi bi-box-arrow-in-right"></i>Pesan
+                                    </a>
+                                @endauth
+                            </div>
                         </div>
-                    </div>
-                </div>
+                    </article>
+                @endforeach
             </div>
-            @endforeach
-        </div>
-        <div class="text-center mt-5">
-            <a href="{{ route('products.index') }}" class="btn-nikalua-ghost">
-                Lihat Semua Menu <i class="bi bi-arrow-right ms-1"></i>
-            </a>
-        </div>
+
+            <div class="landing-menu__more">
+                <a href="{{ route('products.index') }}" class="btn-nikalua-ghost">
+                    <i class="bi bi-arrow-right-circle"></i>Lihat Semua Menu
+                </a>
+            </div>
         @else
-        <div class="empty-state">
-            <span>☕</span>
-            <p>Menu sedang dipersiapkan. Pantau terus ya!</p>
-        </div>
+            <div class="landing-empty">
+                <div class="landing-empty__icon"><i class="bi bi-cup-hot"></i></div>
+                <h3>Menu sedang dipersiapkan</h3>
+                <p>Pilih kategori lain atau buka katalog lengkap untuk melihat menu yang tersedia.</p>
+            </div>
         @endif
     </div>
 </section>
 
-{{-- ═══════════════════════════════════════════════
-     EXPERIENCE / WHY US
-════════════════════════════════════════════════ --}}
-<section class="why-section py-section reveal">
+<section class="landing-proof">
+    <div class="landing-fade landing-fade--soft"></div>
     <div class="container">
-        <div class="row g-5 align-items-center">
+        <div class="row align-items-center g-4">
             <div class="col-lg-5">
-                <span class="section-label">Pengalaman Nikalua</span>
-                <h2 class="section-title">Mengapa Memilih Nikalua?</h2>
-                <p class="section-sub mb-5">
-                    Kami tidak hanya menjual kopi. Kami menghadirkan pengalaman —
-                    dari aroma pertama hingga tegukan terakhir.
+                <span class="landing-proof__label"><i class="bi bi-stars me-2"></i>Pengalaman Nikalua</span>
+                <h2>Mengapa Memilih Nikalua?</h2>
+                <p>
+                    Kami tidak hanya menjual kopi. Kami menghadirkan pengalaman, dari aroma pertama sampai tegukan terakhir,
+                    dengan kualitas bahan yang terasa sejak pesanan datang.
                 </p>
                 <a href="{{ route('products.index') }}" class="btn-nikalua">
-                    <i class="bi bi-bag"></i>Pesan Sekarang
+                    <i class="bi bi-bag-check"></i>Pesan Sekarang
                 </a>
             </div>
             <div class="col-lg-7">
-                <div class="row g-3">
+                <div class="landing-proof__grid">
                     @foreach([
-                        ['icon'=>'bi-award-fill',        'color'=>'#D4A84B','title'=>'Kualitas Premium',      'desc'=>'Setiap produk melewati quality control ketat sebelum sampai ke tanganmu.'],
-                        ['icon'=>'bi-truck',              'color'=>'#C4813A','title'=>'Pengiriman Terjamin',    'desc'=>'Pesanan dikemas rapi dan dikirim tepat waktu dalam kondisi sempurna.'],
-                        ['icon'=>'bi-shield-check-fill',  'color'=>'#6B3522','title'=>'Pembayaran Aman',       'desc'=>'Transfer bank, e-wallet, dan COD — semua metode tersedia dengan aman.'],
-                        ['icon'=>'bi-headset',            'color'=>'#9B5E3B','title'=>'Support 24/7',          'desc'=>'Tim kami siap membantu pertanyaan dan keluhan kapanpun kamu butuhkan.'],
-                    ] as $item)
-                    <div class="col-md-6">
-                        <div class="why-card">
-                            <div class="why-icon" style="background:{{ $item['color'] }}15;color:{{ $item['color'] }}">
-                                <i class="bi {{ $item['icon'] }}"></i>
-                            </div>
-                            <h6 class="why-title">{{ $item['title'] }}</h6>
-                            <p class="why-desc">{{ $item['desc'] }}</p>
+                        ['icon' => 'bi-gem', 'title' => 'Kualitas Premium', 'text' => 'Setiap menu melewati quality control sebelum sampai ke tangan pelanggan.'],
+                        ['icon' => 'bi-heart', 'title' => 'Racikan Penuh Rasa', 'text' => 'Profil rasa dibuat seimbang agar tetap nyaman dinikmati kapan saja.'],
+                        ['icon' => 'bi-truck', 'title' => 'Pengiriman Cepat', 'text' => 'Pesanan dikirim dengan penanganan yang menjaga suhu dan kualitas.'],
+                        ['icon' => 'bi-stars', 'title' => 'Suasana Hangat', 'text' => 'Desain, menu, dan pelayanan dirancang untuk memberi pengalaman yang berkesan.'],
+                    ] as $feature)
+                        <div class="landing-proof-card">
+                            <i class="bi {{ $feature['icon'] }}"></i>
+                            <h3>{{ $feature['title'] }}</h3>
+                            <p>{{ $feature['text'] }}</p>
                         </div>
-                    </div>
                     @endforeach
                 </div>
             </div>
@@ -297,511 +240,623 @@
     </div>
 </section>
 
-{{-- ═══════════════════════════════════════════════
-     TESTIMONIALS
-════════════════════════════════════════════════ --}}
-<section class="testi-section py-section reveal" style="background:var(--espresso)">
+<section class="landing-testimonials" id="ulasan">
     <div class="container">
-        <div class="text-center mb-section-head">
-            <span class="section-label" style="color:var(--gold-light)">Kata Mereka</span>
-            <h2 class="section-title" style="color:#fff">Pelanggan Bicara</h2>
+        <div class="landing-section-head text-center">
+            <span class="section-label" style="color: #ffcf9e;"><i class="bi bi-chat-quote"></i>Kata Mereka</span>
+            <h2 class="section-title" style="color: #ffffff;">Pelanggan Bicara</h2>
         </div>
+
         <div class="row g-4">
-            @foreach([
-                ['name'=>'Rizki Pratama',   'role'=>'Coffee Enthusiast', 'text'=>'Kopi Susu Nikalua adalah yang terbaik yang pernah saya coba. Rasa karamelnya sempurna, tidak terlalu manis dan aromanya luar biasa!',     'star'=>5],
-                ['name'=>'Sari Dewi',       'role'=>'Pelanggan Setia',   'text'=>'Sudah 2 tahun jadi pelanggan Nikalua. Kualitas selalu konsisten dan delivery selalu tepat waktu. Sangat recommended!',                     'star'=>5],
-                ['name'=>'Ahmad Fauzi',     'role'=>'Food Blogger',      'text'=>'Tiramisu-nya incredible! Lapisan mascarpone-nya creamy dan kopi-nya kuat. Perfect dessert untuk menemani kerja dari rumah.',                'star'=>5],
-                ['name'=>'Maya Sari',       'role'=>'Remote Worker',     'text'=>'Matcha Latte-nya beda banget dari cafe lain. Authentically matcha, tidak terlalu milky. Jadi langganan untuk work-from-home routine!',      'star'=>5],
-            ] as $t)
-            <div class="col-md-6 col-lg-3">
-                <div class="testi-card">
-                    <div class="testi-stars">
-                        @for($s=0;$s<$t['star'];$s++)<i class="bi bi-star-fill"></i>@endfor
-                    </div>
-                    <p class="testi-text">"{{ $t['text'] }}"</p>
-                    <div class="testi-author">
-                        <div class="testi-avatar">{{ strtoupper(substr($t['name'],0,1)) }}</div>
-                        <div>
-                            <p class="mb-0 fw-semibold" style="font-size:.85rem;color:#fff">{{ $t['name'] }}</p>
-                            <p class="mb-0" style="font-size:.75rem;color:rgba(250,240,230,.45)">{{ $t['role'] }}</p>
+            @foreach($homeTestimonials as $review)
+                <div class="col-md-6 col-lg-4">
+                    <article class="landing-testimonial-card">
+                        <div class="landing-testimonial-card__quote"><i class="bi bi-quote"></i></div>
+                        <div class="landing-testimonial-card__stars">
+                            @for($star = 0; $star < (int) $review->rating; $star++)
+                                <i class="bi bi-star-fill"></i>
+                            @endfor
                         </div>
-                    </div>
+                        <p>"{{ \Illuminate\Support\Str::limit($review->comment, 150) }}"</p>
+                        <div class="landing-testimonial-card__author">
+                            <span>{{ strtoupper(substr($review->user->name, 0, 1)) }}</span>
+                            <div>
+                                <strong>{{ $review->user->name }}</strong>
+                                <small>{{ $review->product?->name ?? 'Pelanggan setia' }}</small>
+                            </div>
+                        </div>
+                    </article>
                 </div>
-            </div>
             @endforeach
         </div>
     </div>
 </section>
 
-{{-- ═══════════════════════════════════════════════
-     CTA SECTION
-════════════════════════════════════════════════ --}}
-<section class="cta-section reveal">
-    <div class="cta-bg"></div>
-    <div class="container cta-content">
-        <div class="cta-inner text-center">
-            <span class="section-label" style="color:var(--gold-light)">Jangan Tunda Lagi</span>
-            <h2 class="cta-title">Siap Menikmati Kopi Terbaik?</h2>
-            <p class="cta-sub">
-                Pesan sekarang dan rasakan pengalaman kopi premium langsung di rumahmu.
-                Pengiriman gratis untuk setiap pesanan! 🚀
-            </p>
-            <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
-                <a href="{{ route('products.index') }}" class="btn-gold">
-                    <i class="bi bi-bag-heart-fill"></i>Order Now
+<section class="landing-cta">
+    <div class="container text-center">
+        <span class="section-label" style="color: #ffcf9e;"><i class="bi bi-alarm"></i>Jangan Tunda Lagi</span>
+        <h2>Siap Menikmati Kopi Terbaik?</h2>
+        <p>Pesan sekarang dan rasakan pengalaman kopi premium langsung di rumahmu. Pengiriman gratis untuk setiap pesanan.</p>
+        <div class="landing-cta__actions">
+            <a href="{{ route('products.index') }}" class="btn-nikalua">
+                <i class="bi bi-bag-check"></i>Order Now
+            </a>
+            @guest
+                <a href="{{ route('register') }}" class="btn-nikalua-ghost">
+                    <i class="bi bi-person-plus"></i>Daftar Gratis
                 </a>
-                @guest
-                <a href="{{ route('register') }}" class="cta-outline-btn">
-                    <i class="bi bi-person-plus me-1"></i>Daftar Gratis
-                </a>
-                @endguest
-            </div>
+            @endguest
         </div>
     </div>
 </section>
-
 @endsection
 
 @push('styles')
 <style>
-
-/* ── Hero ─────────────────────────────────────── */
-.hero-section {
+.landing-hero {
     position: relative;
-    min-height: 100vh;
-    display: flex;
+    padding: 34px 0 90px;
+    background: linear-gradient(180deg, #ffffff 0%, #fffdf9 72%, transparent 100%);
+}
+.landing-hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(420px, 520px);
     align-items: center;
-    overflow: hidden;
-    background: var(--espresso);
+    gap: 46px;
+    min-height: 620px;
 }
-.hero-bg {
-    position: absolute; inset: 0;
-    background:
-        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(107,53,34,.55) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 80% at 20% 80%, rgba(61,26,0,.7) 0%, transparent 60%),
-        linear-gradient(135deg, #1C0A00 0%, #3D1A00 50%, #1C0A00 100%);
+.landing-hero__copy {
+    max-width: 560px;
 }
-.hero-overlay {
-    position: absolute; inset: 0;
-    background: rgba(28,10,0,.25);
-}
-.hero-pattern {
-    position: absolute; inset: 0;
-    background-image: radial-gradient(circle, rgba(212,168,75,.06) 1px, transparent 1px);
-    background-size: 36px 36px;
-}
-.hero-content { position: relative; z-index: 2; padding: 100px 0 80px; }
-.hero-eyebrow {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-size: .72rem; font-weight: 600; letter-spacing: 3px;
-    text-transform: uppercase; color: var(--gold-light);
-    margin-bottom: 18px;
-}
-.hero-eyebrow-line {
-    display: inline-block; width: 24px; height: 1px;
-    background: var(--gold);
-}
-.hero-title {
-    font-family: var(--font-serif);
-    font-size: clamp(2.6rem, 6vw, 4.5rem);
-    font-weight: 700; color: #fff; line-height: 1.1;
+.landing-hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
     margin-bottom: 20px;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--coffee-900);
 }
-.hero-title em {
-    font-style: italic; color: var(--gold);
+.landing-hero__eyebrow span {
+    width: 44px;
+    height: 2px;
+    background: var(--coffee-900);
+    border-radius: 999px;
 }
-.hero-subtitle {
-    font-size: 1.05rem; color: rgba(250,240,230,.7);
-    line-height: 1.8; max-width: 480px; margin-bottom: 36px;
+.landing-hero h1 {
+    margin-bottom: 18px;
+    font-size: clamp(3rem, 6vw, 4.55rem);
+    font-weight: 800;
+    line-height: 1.05;
 }
-.hero-actions {
-    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
-    margin-bottom: 48px;
+.landing-hero p {
+    max-width: 500px;
+    margin-bottom: 28px;
+    font-size: 1.18rem;
+    line-height: 1.8;
+    color: var(--stone-600);
 }
-.hero-link-btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    color: rgba(250,240,230,.7); text-decoration: none;
-    font-size: .83rem; font-weight: 500; letter-spacing: .5px;
-    transition: var(--transition);
+.landing-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 38px;
 }
-.hero-link-btn:hover { color: var(--gold); }
-.hero-link-circle {
-    width: 40px; height: 40px; border-radius: 50%;
-    border: 1px solid rgba(212,168,75,.4);
-    display: flex; align-items: center; justify-content: center;
-    font-size: .8rem; color: var(--gold);
-    transition: var(--transition);
+.landing-hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
 }
-.hero-link-btn:hover .hero-link-circle {
-    background: var(--gold); color: var(--espresso);
+.landing-hero__stats div {
+    min-width: 138px;
+    padding: 14px 18px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
 }
-.hero-stats {
-    display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+.landing-hero__stats i {
+    display: inline-flex;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: var(--orange-500);
 }
-.hero-stat-num {
-    display: block; font-family: var(--font-serif); font-size: 1.6rem;
-    font-weight: 700; color: var(--gold); line-height: 1;
-}
-.hero-stat-label {
-    display: block; font-size: .72rem; font-weight: 500;
-    letter-spacing: 1px; text-transform: uppercase;
-    color: rgba(250,240,230,.5);
-}
-.hero-stat-divider {
-    width: 1px; height: 36px;
-    background: rgba(212,168,75,.2);
-}
-
-/* Hero Visual */
-.hero-visual {
-    position: relative;
-    width: 400px; height: 400px;
-    display: flex; align-items: center; justify-content: center;
-}
-.hero-cup-wrap { position: relative; text-align: center; }
-.hero-cup {
-    font-size: 9rem; line-height: 1;
-    filter: drop-shadow(0 20px 40px rgba(212,168,75,.3));
-    animation: floatCup 4s ease-in-out infinite;
-}
-@keyframes floatCup {
-    0%,100%{ transform:translateY(0) rotate(-3deg) }
-    50%    { transform:translateY(-14px) rotate(3deg) }
-}
-.hero-steam {
-    position: absolute; bottom: calc(100% + 4px);
-    width: 4px; border-radius: 4px;
-    background: linear-gradient(to top, rgba(255,255,255,.4), transparent);
-    animation: steam 2.5s ease-in-out infinite;
-}
-.s1{ left:38%; height:40px; animation-delay:0s }
-.s2{ left:50%; height:55px; animation-delay:.4s }
-.s3{ left:62%; height:35px; animation-delay:.8s }
-@keyframes steam{
-    0%   { opacity:0; transform:scaleX(1) translateY(0) }
-    50%  { opacity:.8 }
-    100% { opacity:0; transform:scaleX(1.5) translateY(-28px) }
-}
-.hero-pill {
-    position: absolute;
-    background: rgba(255,255,255,.08); backdrop-filter:blur(8px);
-    border: 1px solid rgba(212,168,75,.25);
-    border-radius: 50px;
-    padding: 8px 16px;
-    font-size: .78rem; font-weight: 500;
-    color: rgba(250,240,230,.85);
-    white-space: nowrap;
-    animation: floatPill 3.5s ease-in-out infinite;
-}
-.pill-1{ top: 5%;   right: -10%; animation-delay:0s }
-.pill-2{ bottom: 20%; left: -15%; animation-delay:.8s }
-.pill-3{ top: 45%;  right: -12%; animation-delay:1.4s }
-@keyframes floatPill{
-    0%,100%{ transform:translateY(0) }
-    50%    { transform:translateY(-6px) }
-}
-.hero-scroll-hint {
-    position: absolute; bottom: 28px; left: 50%;
-    transform: translateX(-50%);
-    display: flex; flex-direction: column; align-items: center;
-}
-.hero-scroll-hint span {
-    width: 24px; height: 38px;
-    border: 1.5px solid rgba(212,168,75,.35);
-    border-radius: 12px;
-    position: relative;
+.landing-hero__stats strong {
     display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-display);
+    font-size: 1.38rem;
 }
-.hero-scroll-hint span::after {
-    content:''; position: absolute;
-    width: 4px; height: 8px;
-    background: var(--gold);
-    border-radius: 2px;
-    top: 5px; left: 50%; transform: translateX(-50%);
-    animation: scrollDot 2s ease-in-out infinite;
+.landing-hero__stats span {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--stone-600);
 }
-@keyframes scrollDot{
-    0%  { opacity:1; transform:translateX(-50%) translateY(0)  }
-    100%{ opacity:0; transform:translateX(-50%) translateY(14px) }
-}
-
-/* ── Marquee ─────────────────────────────────── */
-.marquee-strip {
-    background: linear-gradient(135deg, var(--caramel), var(--brown-rich));
-    padding: 14px 0; overflow: hidden;
-}
-.marquee-track {
-    display: flex; gap: 0;
-    animation: marquee 28s linear infinite;
-    width: max-content;
-}
-.marquee-item {
-    font-size: .75rem; font-weight: 600; letter-spacing: 1.5px;
-    text-transform: uppercase; color: rgba(255,255,255,.85);
-    padding: 0 28px; white-space: nowrap;
-    border-right: 1px solid rgba(255,255,255,.15);
-}
-@keyframes marquee{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
-
-/* ── Section helpers ──────────────────────────── */
-.py-section { padding: 90px 0; }
-.mb-section-head { margin-bottom: 52px; }
-
-/* ── About ───────────────────────────────────── */
-.about-visual-grid {
+.landing-hero__visual {
     position: relative;
-    height: 460px;
+    min-height: 640px;
 }
-.about-img-placeholder {
-    border-radius: var(--radius-lg);
-    background: linear-gradient(135deg, var(--cream-dark), var(--cream));
-    border: 1px solid var(--border);
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    gap: 8px;
-}
-.about-img-placeholder.big { font-size: 4rem; }
-.about-img-placeholder.big small {
-    font-size: .72rem; font-weight: 600; letter-spacing: 1px;
-    text-transform: uppercase; color: var(--text-muted);
-    font-family: var(--font-sans);
-}
-.about-img-placeholder.sm { font-size: 2.5rem; }
-.about-img-big {
-    position: absolute; top: 0; left: 0;
-    width: 70%; height: 80%;
-}
-.about-img-big .about-img-placeholder { width: 100%; height: 100%; }
-.about-img-sm {
+.landing-hero__beans {
     position: absolute;
-    width: 42%; height: 42%;
-}
-.about-img-sm .about-img-placeholder { width: 100%; height: 100%; }
-.top-right  { top: 5%; right: 0; }
-.bottom-left{ bottom: 0; left: 10%; }
-.about-badge-float {
-    position: absolute; bottom: 12%; right: -8%;
-}
-.about-badge {
-    background: var(--brown-rich);
-    color: #fff; border-radius: var(--radius-md);
-    padding: 16px 20px; text-align: center;
+    top: 0;
+    right: 28px;
+    width: 72%;
+    height: 100%;
+    border-radius: 0;
+    background-position: center;
+    background-size: cover;
     box-shadow: var(--shadow-md);
 }
-.about-badge-num {
-    display: block; font-family: var(--font-serif);
-    font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1;
+.landing-hero__cup {
+    position: absolute;
+    left: -10px;
+    bottom: 120px;
+    width: 74%;
+    filter: drop-shadow(0 22px 26px rgba(64, 35, 22, 0.22));
 }
-.about-badge-text {
-    font-size: .72rem; color: rgba(255,255,255,.7);
-    letter-spacing: .5px; line-height: 1.4;
+.landing-hero__bag {
+    position: absolute;
+    right: -4px;
+    top: 118px;
+    width: 42%;
+    transform: rotate(8deg);
+    filter: drop-shadow(0 22px 26px rgba(64, 35, 22, 0.22));
 }
-.about-values {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+.landing-fade {
+    height: 120px;
+    margin-top: -22px;
 }
-.about-value-item {
-    display: flex; align-items: flex-start; gap: 12px;
-    padding: 14px; border-radius: var(--radius-md);
-    background: var(--cream); border: 1px solid var(--border);
+.landing-fade--hero {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(112, 76, 57, 0.14) 52%, rgba(75, 45, 31, 0.24) 100%);
 }
-.about-value-icon {
-    font-size: 1.3rem; width: 40px; height: 40px;
-    border-radius: 10px; background: var(--cream-dark);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-}
-
-/* ── Category Filter ─────────────────────────── */
-.category-filter {
-    display: flex; gap: 8px; flex-wrap: wrap;
-    margin-bottom: 36px;
-}
-.cat-pill {
-    font-size: .78rem; font-weight: 600; letter-spacing: .5px;
-    padding: 8px 18px; border-radius: 50px;
-    border: 1.5px solid var(--border);
-    color: var(--text-muted); background: #fff;
-    text-decoration: none; transition: var(--transition);
-    white-space: nowrap;
-}
-.cat-pill:hover, .cat-pill.active {
-    background: var(--brown-rich); color: #fff;
-    border-color: var(--brown-rich);
+.landing-fade--soft {
+    background: linear-gradient(180deg, rgba(75, 45, 31, 0) 0%, rgba(75, 45, 31, 0.18) 100%);
+    margin-bottom: 14px;
 }
 
-/* ── Product Cards ───────────────────────────── */
-.product-card {
-    background: #fff; border-radius: var(--radius-lg);
-    border: 1px solid var(--border); overflow: hidden;
-    transition: var(--transition);
-    height: 100%;
-    display: flex; flex-direction: column;
+.landing-about {
+    padding: 94px 0;
+    background: var(--coffee-900);
+    color: rgba(255, 247, 240, 0.86);
 }
-.product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
-.product-card--featured { border-color: var(--gold); }
-.product-img-wrap {
-    display: block; position: relative;
-    height: 185px; overflow: hidden;
-    background: var(--smoke); text-decoration: none;
-    flex-shrink: 0;
+.landing-about__collage {
+    position: relative;
+    min-height: 560px;
 }
-.product-img {
-    width: 100%; height: 100%; object-fit: cover;
-    transition: transform .5s ease;
-}
-.product-card:hover .product-img { transform: scale(1.06); }
-.product-img-placeholder {
-    width: 100%; height: 100%;
-    display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(135deg, var(--cream-dark) 0%, var(--cream) 100%);
-    font-size: 4rem;
-}
-.product-img-overlay {
-    position: absolute; inset: 0;
-    background: rgba(28,10,0,.45);
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0; transition: var(--transition);
-}
-.product-card:hover .product-img-overlay { opacity: 1; }
-.product-overlay-btn {
-    background: rgba(255,255,255,.95);
-    color: var(--brown-rich); font-size: .78rem; font-weight: 600;
-    letter-spacing: .5px; padding: 8px 18px; border-radius: 50px;
-    transform: translateY(8px); transition: var(--transition);
-}
-.product-card:hover .product-overlay-btn { transform: translateY(0); }
-.product-badge-stock {
-    position: absolute; top: 10px; left: 10px;
-    font-size: .65rem; font-weight: 700; letter-spacing: .5px;
-    text-transform: uppercase; padding: 4px 10px;
-    border-radius: 50px;
-    background: var(--caramel); color: #fff;
-}
-.product-badge-stock.sold-out { background: #374151; }
-.product-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
-.product-name {
-    font-family: var(--font-serif);
-    font-size: .98rem; font-weight: 600;
-    margin: 4px 0 6px; flex: 1;
-}
-.product-name a { color: var(--text-dark); text-decoration: none; }
-.product-name a:hover { color: var(--caramel); }
-.product-desc {
-    font-size: .77rem; color: var(--text-muted);
-    line-height: 1.5; margin-bottom: 12px;
-}
-.product-footer {
-    display: flex; align-items: center;
-    justify-content: space-between; margin-top: auto;
-}
-.product-price {
-    font-family: var(--font-serif);
-    font-size: 1.05rem; font-weight: 700;
-    color: var(--brown-rich);
-}
-.product-add-btn {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: var(--brown-rich); color: #fff;
-    border: none; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    font-size: .85rem; transition: var(--transition);
-    text-decoration: none;
-    flex-shrink: 0;
-}
-.product-add-btn:hover { background: var(--espresso); transform: scale(1.1); color:#fff; }
-.product-add-btn:disabled { background: #ccc; cursor: not-allowed; }
-
-/* ── Why Section ─────────────────────────────── */
-.why-card {
-    padding: 24px; border-radius: var(--radius-lg);
-    background: var(--cream); border: 1px solid var(--border);
-    transition: var(--transition); height: 100%;
-}
-.why-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-3px); }
-.why-icon {
-    width: 52px; height: 52px; border-radius: 14px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.3rem; margin-bottom: 14px;
-}
-.why-title { font-size: .95rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
-.why-desc  { font-size: .82rem; color: var(--text-muted); line-height: 1.6; margin: 0; }
-
-/* ── Testimonials ────────────────────────────── */
-.testi-card {
-    background: rgba(255,255,255,.05); border: 1px solid rgba(212,168,75,.15);
-    border-radius: var(--radius-lg); padding: 28px;
-    transition: var(--transition); height: 100%;
-}
-.testi-card:hover { background: rgba(255,255,255,.08); }
-.testi-stars { color: var(--gold); font-size: .85rem; margin-bottom: 14px; gap:2px; display:flex; }
-.testi-text {
-    font-family: var(--font-serif); font-style: italic;
-    font-size: .92rem; color: rgba(250,240,230,.75);
-    line-height: 1.7; margin-bottom: 20px;
-}
-.testi-author { display: flex; align-items: center; gap: 12px; }
-.testi-avatar {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--caramel), var(--brown-rich));
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; color: #fff; font-size: .9rem;
-    flex-shrink: 0;
-}
-
-/* ── CTA ──────────────────────────────────────── */
-.cta-section {
-    position: relative; padding: 90px 0;
-    background: linear-gradient(135deg, var(--brown-deep) 0%, var(--brown-rich) 100%);
+.landing-about__frame {
+    position: absolute;
     overflow: hidden;
+    border-radius: 0;
+    box-shadow: 0 26px 50px rgba(0, 0, 0, 0.22);
 }
-.cta-bg {
-    position: absolute; inset: 0;
-    background-image: radial-gradient(circle, rgba(212,168,75,.08) 1px, transparent 1px);
-    background-size: 32px 32px;
+.landing-about__frame::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(255, 248, 240, 0.56);
+    pointer-events: none;
 }
-.cta-content { position: relative; z-index: 2; }
-.cta-inner { max-width: 620px; margin: 0 auto; }
-.cta-title {
-    font-family: var(--font-serif);
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    color: #fff; font-weight: 700; margin: 8px 0 16px;
+.landing-about__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
-.cta-sub {
-    font-size: 1rem; color: rgba(255,255,255,.7); line-height: 1.75;
+.landing-about__frame--lg {
+    left: 0;
+    top: 0;
+    width: 68%;
+    height: 78%;
 }
-.cta-outline-btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    border: 1.5px solid rgba(255,255,255,.4);
-    color: rgba(255,255,255,.85); border-radius: 50px;
-    padding: 14px 32px; font-size: .88rem; font-weight: 600;
-    letter-spacing: .5px; text-decoration: none;
-    transition: var(--transition);
+.landing-about__frame--md {
+    right: 6%;
+    top: 34%;
+    width: 38%;
+    height: 48%;
 }
-.cta-outline-btn:hover {
-    background: rgba(255,255,255,.1);
-    border-color: rgba(255,255,255,.7);
+.landing-about__frame--sm {
+    left: 16%;
+    bottom: 0;
+    width: 28%;
+    height: 32%;
+}
+.landing-about__title {
+    margin-bottom: 20px;
+    font-size: clamp(2rem, 4vw, 3.5rem);
     color: #fff;
 }
-
-/* ── Empty state ─────────────────────────────── */
-.empty-state {
-    text-align: center; padding: 60px 20px;
-    color: var(--text-muted);
+.landing-about__text {
+    margin-bottom: 18px;
+    font-size: 1.04rem;
+    line-height: 1.95;
+    color: rgba(255, 247, 240, 0.8);
 }
-.empty-state span { font-size: 5rem; opacity: .25; display: block; margin-bottom: 12px; }
 
-/* ── Responsive ──────────────────────────────── */
-@media (max-width: 991px) {
-    .hero-stats     { gap: 16px; }
-    .about-visual-grid { height: 320px; }
-    .about-values   { grid-template-columns: 1fr; }
+.landing-menu {
+    padding: 94px 0 110px;
+    background: #ffffff;
 }
-@media (max-width: 767px) {
-    .hero-content   { padding: 80px 0 60px; }
-    .hero-actions   { gap: 14px; }
-    .hero-stats     { display: none; }
-    .py-section     { padding: 60px 0; }
-    .product-img-wrap { height: 150px; }
+.landing-section-head {
+    margin-bottom: 34px;
+}
+.landing-menu__tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 38px;
+}
+.landing-menu__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 122, 0, 0.34);
+    background: #fff;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--coffee-900);
+    transition: var(--transition);
+}
+.landing-menu__tab:hover,
+.landing-menu__tab.active {
+    background: var(--orange-500);
+    color: #fff;
+    border-color: var(--orange-500);
+    box-shadow: 0 16px 30px rgba(255, 122, 0, 0.18);
+}
+.landing-menu__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+.landing-menu-card {
+    overflow: hidden;
+    border-radius: 26px;
+    background: #ffffff;
+    border: 1px solid rgba(64, 35, 22, 0.18);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+.landing-menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+}
+.landing-menu-card__media {
+    display: grid;
+    place-items: center;
+    min-height: 240px;
+    padding: 26px;
+    background: linear-gradient(180deg, #55311f 0%, #4a2d1f 100%);
+    text-decoration: none;
+}
+.landing-menu-card__media img {
+    width: 146px;
+    height: 146px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: rgba(255, 255, 255, 0.14);
+    padding: 10px;
+    box-shadow: 0 18px 24px rgba(0, 0, 0, 0.18);
+}
+.landing-menu-card__media span {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 3.2rem;
+    background: rgba(255, 255, 255, 0.1);
+}
+.landing-menu-card__body {
+    padding: 18px 18px 20px;
+}
+.landing-menu-card__category {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    margin-bottom: 14px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--coffee-900);
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+.landing-menu-card h3 {
+    margin-bottom: 12px;
+    font-size: 1.28rem;
+    font-weight: 700;
+}
+.landing-menu-card h3 a {
+    text-decoration: none;
+}
+.landing-menu-card p {
+    min-height: 72px;
+    margin-bottom: 20px;
+    color: var(--stone-600);
+    line-height: 1.7;
+}
+.landing-menu-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+.landing-menu-card__footer strong {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+.landing-menu-card__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 76px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 14px;
+    background: var(--coffee-900);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 800;
+    transition: var(--transition);
+}
+.landing-menu-card__button:hover {
+    background: var(--orange-500);
+    color: #fff;
+}
+.landing-menu-card__button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.landing-menu__more {
+    margin-top: 36px;
+    text-align: center;
+}
+.landing-empty {
+    text-align: center;
+    padding: 58px 20px;
+    border-radius: 26px;
+    background: var(--cream-100);
+}
+.landing-empty__icon {
+    margin-bottom: 12px;
+    font-size: 3rem;
+    color: var(--orange-500);
+}
+
+.landing-proof {
+    position: relative;
+    padding: 0 0 110px;
+    background: linear-gradient(180deg, #ffffff 0%, #fdf8f1 58%, #ffffff 100%);
+}
+.landing-proof__label {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    color: var(--orange-500);
+}
+.landing-proof h2 {
+    margin-bottom: 18px;
+    font-size: clamp(2rem, 4vw, 3.55rem);
+    line-height: 1.1;
+}
+.landing-proof p {
+    max-width: 480px;
+    margin-bottom: 28px;
+    font-size: 1.08rem;
+    line-height: 1.85;
+    color: var(--stone-600);
+}
+.landing-proof__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.landing-proof-card {
+    min-height: 188px;
+    padding: 28px 24px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(191, 179, 171, 0.92) 0%, rgba(168, 155, 146, 0.92) 100%);
+    color: #ffffff;
+    box-shadow: var(--shadow-sm);
+}
+.landing-proof-card i {
+    font-size: 1.4rem;
+}
+.landing-proof-card h3 {
+    margin: 18px 0 12px;
+    font-size: 1.28rem;
+    color: #ffffff;
+}
+.landing-proof-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.landing-testimonials {
+    padding: 96px 0 74px;
+    background: #4b2d1f;
+}
+.landing-testimonial-card {
+    height: 100%;
+    padding: 30px;
+    border-radius: 26px;
+    background: rgba(45, 24, 15, 0.26);
+    border: 1px solid rgba(255, 208, 163, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+.landing-testimonial-card__quote {
+    margin-bottom: 14px;
+    font-size: 1.5rem;
+    color: rgba(255, 207, 158, 0.42);
+}
+.landing-testimonial-card__stars {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    color: #d7a15b;
+}
+.landing-testimonial-card p {
+    min-height: 132px;
+    margin-bottom: 26px;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(255, 247, 240, 0.82);
+}
+.landing-testimonial-card__author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.landing-testimonial-card__author span {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #c88743;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+.landing-testimonial-card__author strong,
+.landing-testimonial-card__author small {
+    display: block;
+    color: #ffffff;
+}
+.landing-testimonial-card__author small {
+    margin-top: 3px;
+    color: rgba(255, 247, 240, 0.62);
+}
+
+.landing-cta {
+    padding: 60px 0 92px;
+    background: #4b2d1f;
+    text-align: center;
+}
+.landing-cta h2 {
+    max-width: 720px;
+    margin: 0 auto 16px;
+    font-size: clamp(2.2rem, 4.6vw, 4rem);
+    color: #fff;
+}
+.landing-cta p {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 1.08rem;
+    line-height: 1.85;
+    color: rgba(255, 247, 240, 0.82);
+}
+.landing-cta__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+.landing-cta .btn-nikalua-ghost {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #fff !important;
+}
+
+@media (max-width: 1199.98px) {
+    .landing-menu__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991.98px) {
+    .landing-hero__inner {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+    .landing-hero__copy {
+        max-width: none;
+    }
+    .landing-hero__visual {
+        min-height: 560px;
+    }
+    .landing-about__collage {
+        min-height: 420px;
+    }
+    .landing-proof__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .landing-hero {
+        padding-top: 12px;
+    }
+    .landing-hero__stats {
+        flex-direction: column;
+    }
+    .landing-hero__visual {
+        min-height: 460px;
+    }
+    .landing-hero__beans {
+        right: 0;
+        width: 76%;
+    }
+    .landing-hero__cup {
+        left: -6px;
+        bottom: 92px;
+        width: 74%;
+    }
+    .landing-hero__bag {
+        top: 82px;
+        width: 38%;
+    }
+    .landing-about,
+    .landing-menu,
+    .landing-testimonials {
+        padding-top: 72px;
+    }
+    .landing-about__collage {
+        min-height: 360px;
+    }
+    .landing-menu__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .landing-about__frame--lg {
+        width: 72%;
+        height: 74%;
+    }
+    .landing-about__frame--md {
+        width: 42%;
+        height: 42%;
+        right: 0;
+    }
+    .landing-about__frame--sm {
+        width: 34%;
+        height: 28%;
+        left: 12%;
+    }
+    .landing-menu-card__footer {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+    .landing-proof h2,
+    .landing-cta h2 {
+        line-height: 1.15;
+    }
 }
 </style>
 @endpush

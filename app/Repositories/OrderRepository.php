@@ -22,7 +22,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
 
     public function getByStatus(string $status, int $perPage = 15)
     {
-        return $this->model->with(['user', 'items', 'payment'])
+        return $this->model->with(['user', 'items.product', 'payment', 'shipment'])
             ->where('status', $status)
             ->latest()
             ->paginate($perPage);
@@ -41,7 +41,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
 
     public function getAllWithRelations(int $perPage = 15)
     {
-        return $this->model->with(['user', 'payment'])
+        return $this->model->with(['user', 'items.product', 'payment', 'shipment'])
             ->latest()
             ->paginate($perPage);
     }

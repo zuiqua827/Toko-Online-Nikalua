@@ -3,21 +3,52 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Order;
+use App\Models\Product;
+use App\Models\Review;
+use App\Models\User;
 use App\Services\ProductService;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
     public function __construct(protected ProductService $productService) {}
 
-    public function index(): View
+    public function index(Request $request): View
     {
-        $featured    = $this->productService->getFeaturedProducts(8);
-        $bestSellers = $this->productService->getBestSellers(4);
-        $newMenus    = $this->productService->getNewMenu(4);
-        $categories  = Category::withCount(['products' => fn($q) => $q->available()])->get();
-        $products    = $featured;
+        $selectedCategory = $request->integer('category_id') ?: null;
 
-        return view('home', compact('featured', 'bestSellers', 'newMenus', 'categories', 'products'));
+        $featured = $this->productService->getFeaturedProducts(12);
+
+        $categories = Category::withCount([
+            'products' => fn($query) => $query->available(),
+        ])->get();
+
+        $products = $selectedCategory
+            ? $featured->where('category_id', $selectedCategory)->values()
+            : $featured;
+
+        $products = $products->take(6);
+
+        $heroStats = [
+            'available_products' => Product::available()->count(),
+            'completed_orders'   => Order::where('status', Order::STATUS_DELIVERED)->count(),
+            'customers'          => User::where('role', '!=', 'admin')->count(),
+        ];
+
+        $testimonials = Review::approved()
+            ->with(['user', 'product'])
+            ->latest()
+            ->take(3)
+            ->get();
+
+        return view('home', compact(
+            'categories',
+            'heroStats',
+            'products',
+            'selectedCategory',
+            'testimonials',
+        ));
     }
 }

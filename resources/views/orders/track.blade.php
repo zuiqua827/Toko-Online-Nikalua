@@ -135,6 +135,23 @@
 .od-sh-label{display:block;font-size:.7rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px}
 .od-sh-val{font-size:.85rem;font-weight:500;color:var(--text-dark)}
 .od-sh-resi{color:var(--brown-rich);font-weight:700}
+
+@media (max-width: 767.98px) {
+  .od-card-header {
+    flex-wrap: wrap;
+  }
+
+  .od-shipment-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .status-badge-lg {
+    width: 100%;
+    justify-content: center;
+  }
+}
 </style>
 @endpush
 
